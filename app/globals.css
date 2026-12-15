@@ -211,3 +211,14 @@ html {
     linear-gradient(to bottom, oklch(0.92 0 0) 1px, transparent 1px);
   background-size: 48px 48px;
 }
+
+/* Browser surfaces in the brand's colours (Impeccable craft floor) */
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}

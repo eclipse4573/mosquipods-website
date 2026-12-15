@@ -12,11 +12,13 @@ const links = [
   { href: "/dashboard", label: "Map" },
   { href: "/report", label: "Report" },
   { href: "/donate", label: "Donate" },
+  { href: "/contact", label: "Contact" },
 ]
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`))
 
   return (
     <div className="sticky top-0 z-50 px-5 pt-5 pb-2">
@@ -44,7 +46,7 @@ export default function Navigation() {
                 key={l.href}
                 href={l.href}
                 className={`py-2 transition-colors hover:text-primary ${
-                  pathname === l.href ? "text-primary underline underline-offset-8" : "text-foreground"
+                  isActive(l.href) ? "text-primary underline underline-offset-8" : "text-foreground"
                 }`}
               >
                 {l.label}
@@ -75,7 +77,7 @@ export default function Navigation() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setIsOpen(false)}
-                className={`py-2 font-medium ${pathname === l.href ? "text-primary underline underline-offset-8" : ""}`}
+                className={`py-2 font-medium ${isActive(l.href) ? "text-primary underline underline-offset-8" : ""}`}
               >
                 {l.label}
               </Link>

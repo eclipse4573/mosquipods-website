@@ -162,7 +162,7 @@ export default function ChatBubble() {
         <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 bg-white border border-border shadow-lg rounded-lg p-3 max-w-xs z-50 animate-in fade-in slide-in-from-bottom-2">
           <div className="flex items-start gap-2">
             <Bot className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-            <p className="text-xs text-foreground flex-1">Need help? Ask me anything about MosquiPods!</p>
+            <p className="text-xs text-foreground flex-1">Questions about the pod? Ask here.</p>
             <button
               onClick={() => setShowTooltip(false)}
               className="hover:bg-muted rounded p-0.5 transition flex-shrink-0"
@@ -281,9 +281,9 @@ export default function ChatBubble() {
                 </div>
                 <div className="bg-muted rounded-lg px-3 py-2">
                   <div className="flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
-                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.4s]" />
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse [animation-delay:0.4s]" />
                   </div>
                 </div>
               </div>
