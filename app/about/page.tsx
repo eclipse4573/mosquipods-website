@@ -41,10 +41,11 @@ export default function AboutPage() {
         </header>
 
         <section className="flex flex-wrap gap-4">
-          <div className="flex flex-[1_1_420px] flex-col gap-3 rounded-[28px] border border-border bg-white p-8">
+          {/* Editorial column, no box: the photo beside it carries the weight */}
+          <div className="flex flex-[1_1_420px] flex-col gap-4 border-l-4 border-primary py-2 pl-6 sm:pl-8">
             <h2 className="text-[30px]">Our story</h2>
             {/* DRAFT copy: edit freely */}
-            <p>
+            <p className="text-[21px] leading-snug">
               Mosquito season keeps coming back to the same places: desert coolers, uncovered tanks, slow society
               drains and shaded corners where water sits. We noticed that most of what gets done is aimed at adult
               mosquitoes, after they are already biting.
@@ -73,17 +74,35 @@ export default function AboutPage() {
         </section>
 
         <section className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-          <div className="flex flex-col gap-3 rounded-[28px] bg-primary p-8 text-white">
-            <h2 className="text-[30px]">Our mission</h2>
-            <p className="text-secondary">
+          {/* Mission over a green-toned photo of the pod's ingredients */}
+          <div className="relative flex min-h-[480px] flex-col justify-end gap-4 overflow-hidden rounded-[28px] bg-primary p-8 text-white sm:p-10">
+            <Image
+              src="/images/pod-ingredients.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 580px, 100vw"
+              className="object-cover opacity-60 mix-blend-luminosity"
+            />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-primary from-45% via-primary/80 to-primary/10" />
+            <h2 className="relative text-[30px]">Our mission</h2>
+            <p className="relative font-heading text-[clamp(22px,2.4vw,28px)] leading-snug">
               To make it easy for anyone, from a school to a housing society, to stop mosquitoes where they breed, in a
-              way that is simple to use and built on a biological larvicide. We&apos;re still at the prototype stage,
-              and we want to earn trust with measured results before making bigger claims.
+              way that is simple to use and built on a biological larvicide.
+            </p>
+            <p className="relative text-secondary">
+              We&apos;re still at the prototype stage, and we want to earn trust with measured results before making
+              bigger claims.
             </p>
           </div>
-          <div className="flex flex-col gap-3 rounded-[28px] bg-secondary p-8">
-            <h2 className="text-[30px]">What we&apos;ve learned</h2>
-            <p>
+          {/* A page from a lab notebook: ruled lines and a margin */}
+          <div className="relative flex flex-col gap-3 overflow-hidden rounded-[28px] border border-border bg-[#FBFCF8] p-8 pl-12 sm:pl-14">
+            <span
+              aria-hidden
+              className="absolute inset-0 bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_31px,rgba(0,97,73,0.10)_31px,rgba(0,97,73,0.10)_32px)] [background-position:0_20px]"
+            />
+            <span aria-hidden className="absolute bottom-0 left-8 top-0 w-px bg-[#C9563B]/40 sm:left-10" />
+            <h2 className="relative text-[30px] leading-8">What we&apos;ve learned</h2>
+            <p className="relative leading-8">
               Prototyping was harder than we expected. Getting a pod to dissolve slowly and predictably in different
               kinds of water took many rounds of changes, and we&apos;re still improving it. Our tests so far have been
               observations, so our next step is controlled trials with numbers we can compare and share.

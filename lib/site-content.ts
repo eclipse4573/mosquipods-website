@@ -12,10 +12,15 @@ export const socials: { id: SocialId; label: string; href: string }[] = [
   { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@mosquipods" },
 ]
 
+// The team photo on About: the three of us with our teachers. Cropped wide from the original.
+export const teamPhoto = {
+  src: "/images/team-group.jpg",
+  alt: "The three MosquiPods team members holding certificates, standing with their teachers in the school courtyard",
+}
+
 export type TeamMember = {
   name: string
   role: string
-  img: string
   linkedin: string
   site: string // a personal site or portfolio
 }
@@ -24,21 +29,18 @@ export const team: TeamMember[] = [
   {
     name: "Tanishka Sehgal",
     role: "Chief Scientific Officer",
-    img: "/images/team-member-3.jpg",
     linkedin: "https://www.linkedin.com/in/tanishka-sehgal-sood/",
     site: "",
   },
   {
     name: "Ishaan Malpani",
     role: "Chief Executive Officer",
-    img: "/images/team-member-1.jpg",
     linkedin: "https://www.linkedin.com/in/ishaan-malpani-0857b1349/",
     site: "",
   },
   {
     name: "Aryan Chhabra",
     role: "Chief Business Officer",
-    img: "/images/team-member-2.jpg",
     linkedin: "https://www.linkedin.com/in/aryanchh/",
     site: "",
   },
