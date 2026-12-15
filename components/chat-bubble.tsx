@@ -1,7 +1,8 @@
 "use client"
 import { Button } from "@/components/ui/button"
 import type React from "react"
-import type { JSX } from "react/jsx-runtime" // Import JSX to fix the undeclared variable error
+import type { JSX } from "react/jsx-runtime"
+import { contactEmail } from "@/lib/site-content"
 
 import { Input } from "@/components/ui/input"
 import { MessageCircle, Send, Bot, User, X } from "lucide-react"
@@ -16,7 +17,7 @@ interface Message {
 
 function parseMarkdown(text: string) {
   // Match markdown links: [text](url)
-  const linkRegex = /\[([^\]]+)\]$$([^)]+)$$/g
+  const linkRegex = /\[([^\]]+)\]\(([^)\s]+)\)/g
   const parts: (string | JSX.Element)[] = []
   let lastIndex = 0
   let match
@@ -27,13 +28,14 @@ function parseMarkdown(text: string) {
       parts.push(...parseBold(beforeLink))
     }
 
+    // Links to pages on this site (and email links) open in place; anything else opens in a new tab.
+    const internal = match[2].startsWith("/") || match[2].startsWith("mailto:")
     parts.push(
       <a
         key={match.index}
         href={match[2]}
-        className="text-primary underline hover:text-primary/80"
-        target="_blank"
-        rel="noopener noreferrer"
+        className="font-semibold text-primary underline underline-offset-2 hover:text-primary/80"
+        {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
       >
         {match[1]}
       </a>,
@@ -69,7 +71,6 @@ export default function ChatBubble() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const [showTooltip, setShowTooltip] = useState(true)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   const scrollToBottom = () => {
@@ -79,13 +80,6 @@ export default function ChatBubble() {
   useEffect(() => {
     scrollToBottom()
   }, [messages])
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowTooltip(false)
-    }, 10000)
-    return () => clearTimeout(timer)
-  }, [])
 
   const handleSubmit = async (e: React.FormEvent, quickQuestion?: string) => {
     e.preventDefault()
@@ -117,12 +111,11 @@ export default function ChatBubble() {
       const data = await response.json()
 
       if (!response.ok) {
-        if (response.status === 429 || data.isQuotaError) {
+        if (data.unavailable) {
           const errorMessage: Message = {
             id: (Date.now() + 1).toString(),
             role: "assistant",
-            content:
-              "⚠️ The chatbot has reached its usage limit for now. For immediate assistance, please:\n\n• Visit our Contact page\n• Email us directly\n• Check our FAQ section\n\nThe bot will be back online soon. Thank you for your patience!",
+            content: `The chat assistant is offline right now. You can email us at [${contactEmail}](mailto:${contactEmail}) or use the [Contact page](/contact), and the team will reply.`,
           }
           setMessages((prev) => [...prev, errorMessage])
           return
@@ -143,7 +136,7 @@ export default function ChatBubble() {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
-        content: "Sorry, I encountered an error. Please try again or contact us directly for assistance.",
+        content: `Something went wrong on our side. Please try again, or email us at [${contactEmail}](mailto:${contactEmail}).`,
       }
       setMessages((prev) => [...prev, errorMessage])
     } finally {
@@ -158,26 +151,10 @@ export default function ChatBubble() {
 
   return (
     <>
-      {!isOpen && showTooltip && (
-        <div className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 bg-white border border-border shadow-lg rounded-lg p-3 max-w-xs z-50 animate-in fade-in slide-in-from-bottom-2">
-          <div className="flex items-start gap-2">
-            <Bot className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
-            <p className="text-xs text-foreground flex-1">Questions about the pod? Ask here.</p>
-            <button
-              onClick={() => setShowTooltip(false)}
-              className="hover:bg-muted rounded p-0.5 transition flex-shrink-0"
-              aria-label="Dismiss tooltip"
-            >
-              <X className="w-3 h-3" />
-            </button>
-          </div>
-        </div>
-      )}
-
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-primary hover:bg-primary/90 text-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 z-50"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 w-12 h-12 sm:w-14 sm:h-14 bg-primary hover:bg-primary/90 text-white rounded-full shadow-lg flex items-center justify-center transition-[background-color,transform] duration-200 ease-out active:scale-[0.97] z-50"
           aria-label="Open chat"
         >
           <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -224,10 +201,10 @@ export default function ChatBubble() {
                     Are MosquiPods biodegradable?
                   </button>
                   <button
-                    onClick={() => handleQuickQuestion("How can I get MosquiPods deployed?")}
+                    onClick={() => handleQuickQuestion("How can my school or society get a pilot?")}
                     className="text-left text-xs p-2 rounded-lg border border-border hover:bg-muted/50 transition"
                   >
-                    How can I get MosquiPods deployed?
+                    How can my school or society get a pilot?
                   </button>
                 </div>
               </div>

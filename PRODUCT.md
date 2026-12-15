@@ -30,7 +30,7 @@ Pilot-tested in school water tanks, roadside puddles, construction-site depressi
 ## Capabilities and Constraints
 
 - **Stage:** prototype, running pilots while improving the design and effectiveness. Not on sale. A launch is planned but has no confirmed date: never state one.
-- **Claims:** use prototype wording ("designed to release", "we're measuring"). Figures such as 90%+ larvae killed in 24 to 72 hours, 30 to 45 days of release, 300 L per pod and ₹7 to 10 per pod are estimates drawn from published research on Bti and the design, not results of the team's own lab tests. If shown, they must be labelled as estimates; never present them as measured results.
+- **Claims:** use prototype wording ("designed to release", "we're measuring"). Figures such as 90%+ larvae killed in 24 to 72 hours, 30 to 45 days of release, 50 to 200 L per pod and ₹7 to 10 per pod are estimates drawn from published research on Bti and the design, not results of the team's own lab tests. If shown, they must be labelled as estimates; never present them as measured results.
 - MosquiPods™ is a trademark of BuzzOff.
 
 ## Brand Commitments
