@@ -3,7 +3,7 @@ import { NextResponse } from "next/server"
 import { awards, contactEmail, team } from "@/lib/site-content"
 
 // Override with GEMINI_MODEL in Vercel if Google retires this model.
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite"
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
 
 // Kept in step with the website and PRODUCT.md: prototype wording, estimates labelled as estimates.
 const SYSTEM_PROMPT = `
